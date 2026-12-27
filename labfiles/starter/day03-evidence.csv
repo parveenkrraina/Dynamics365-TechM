@@ -1,0 +1,11 @@
+ID,Check,Environment,Caller,Time,Record or run,Prediction,Observed,Trace or history,Fresh read,Restored,Status,Owner and retest
+D3-01,Build,,,,,,,,,,Pending,
+D3-02,Partial keys,,,,,,,,,,Pending,
+D3-03,Steps and image,,,,,,,,,,Pending,
+D3-04,Allowed creation,,,,,,,,,,Pending,
+D3-05,Form,,,,,,,,,,Pending,
+D3-06,API Create,,,,,,,,,,Pending,
+D3-07,API Update,,,,,,,,,,Pending,
+D3-08,Valid write and reset,,,,,,,,,,Pending,
+D3-09,Solution and image inspection,,,,,,,,,,Pending,
+D3-10,Isolated receipt update,,,,,,,,,,Pending,

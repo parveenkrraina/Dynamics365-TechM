@@ -1,0 +1,4 @@
+*.snk
+bin/
+obj/
+.vs/

@@ -1,0 +1,12 @@
+Test,Environment,UTC,Row or attempted name,Expected,Actual,Trace correlation,Fresh read,Reset,Status,Owner
+Yes omitted note,,,,,,,,,Pending,
+Yes spaces,,,,,,,,,Pending,
+Yes valid,,,,,,,,,Pending,
+No blank,,,,,,,,,Pending,
+Flag only,,,,,,,,,Pending,
+Null only,,,,,,,,,Pending,
+Spaces only,,,,,,,,,Pending,
+Same flag,,,,,,,,,Pending,
+Valid update,,,,,,,,,Pending,
+Restore,,,,,,,,,Pending,
+Receipt-only flow update,,,,,,,,,Pending,

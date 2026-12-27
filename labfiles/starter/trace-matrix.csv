@@ -1,0 +1,11 @@
+﻿Step,Case,Message,Expected flagKey,Expected noteKey,Expected reject,UTC start,UTC end,Row or attempted name,API outcome,Trace UTC,Correlation ID,Request ID,Fresh read,Status
+1,Missing note,Create,True,False,True,,,,,,,,,Pending
+2,Three spaces on Create,Create,True,True,True,,,,,,,,,Pending
+3,Valid note on Create,Create,True,True,False,,,,,,,,,Pending
+4,No with no note,Create,True,False,False,,,,,,,,,Pending
+5,Change No to Yes only,Update,True,False,True,,,,,,,,,Pending
+6,Explicit null note,Update,False,True,True,,,,,,,,,Pending
+7,Three spaces on Update,Update,False,True,True,,,,,,,,,Pending
+8,Repeat Yes only,Update,True,False,False,,,,,,,,,Pending
+9,Valid note only,Update,False,True,False,,,,,,,,,Pending
+10,Restore note only,Update,False,True,False,,,,,,,,,Pending

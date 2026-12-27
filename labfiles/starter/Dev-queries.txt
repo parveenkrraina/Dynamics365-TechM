@@ -1,0 +1,22 @@
+Day 3 | Read-only Dev queries
+Copy the HTTPS origin of your signed-in Dev app and append one path below in a new tab. Do not include main.aspx or a second slash. Use the assigned environment only.
+1. Trace level. 0 = Off, 1 = Exceptions, 2 = All.
+/api/data/v9.2/organizations?$select=plugintracelogsetting
+
+2. Account lookup. Expect d365lab_Account.
+/api/data/v9.2/EntityDefinitions(LogicalName='d365lab_onboardingrequest')/ManyToOneRelationships?$select=ReferencingEntityNavigationPropertyName&$filter=ReferencingAttribute%20eq%20'd365lab_account'
+
+3. Replace START and END with UTC instants such as 2026-12-27T13:00:00Z. Include a few seconds on either side. Do not paste any credentials.
+/api/data/v9.2/plugintracelogs?$select=typename,createdon,performanceexecutionstarttime,messagename,correlationid,requestid,messageblock&$filter=(typename%20eq%20'Onboarding.Day3.ValidateFollowUp'%20or%20startswith(typename,'Onboarding.Day3.ValidateFollowUp,'))%20and%20performanceexecutionstarttime%20ge%20START%20and%20performanceexecutionstarttime%20lt%20END&$orderby=performanceexecutionstarttime%20asc
+
+4. Signed-in Dataverse user and organization.
+/api/data/v9.2/WhoAmI()
+
+5. Replace ROW with one printed request GUID without braces. Repeat for the second GUID.
+/api/data/v9.2/d365lab_onboardingrequests(ROW)?$select=d365lab_name,createdon,d365lab_followuprequired,d365lab_followupnotes
+
+6. Check for visible class traces across all dates. Use query 3 for the actual match.
+/api/data/v9.2/plugintracelogs?$select=typename,createdon,performanceexecutionstarttime,messagename,correlationid,requestid,messageblock&$filter=(typename%20eq%20'Onboarding.Day3.ValidateFollowUp'%20or%20startswith(typename,'Onboarding.Day3.ValidateFollowUp,'))&$count=true
+
+7. Replace TRACE with plugintracelogid from query 3, without braces. Open in a separate signed-in tab.
+/api/data/v9.2/plugintracelogs(TRACE)/messageblock/$value

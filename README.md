@@ -1,25 +1,101 @@
 # Dynamics 365 CRM Technical Development
+## Harbor onboarding participant guide
 
-Harbor’s activation date has moved. The support team needs to capture the request, see who needs follow-up and preserve the next action when records are updated through the app or by an integration. Across the course, you’ll build one onboarding extension using Dataverse, a model-driven app and Power Automate. Later sessions extend the same solution with server-side validation, access checks and deployment to QA.
+Harbor’s activation date has moved. A coordinator marks the request for follow-up. The next coordinator can now find it in the queue, but what happens if an integration clears the note that explains what to do next?
 
-## Before you begin
+Across **8 labs over 3 days**, you’ll build and test one Customer Onboarding Extension in Dataverse. Your final test is to show that the server rejects a missing next action while still allowing a valid correction.
 
-Read the [Harbor case study](labfiles/starter/D365_CRMTECH_Harbor_Case_Study_v1.0.pdf) and complete the [starting-state checks](labfiles/starter/01-start-here.md). Use your assigned **QA** environment for managed sample inspection and your assigned **Dev** sandbox for the learner build. If you are joining at Lab 3, start with the [Dev baseline check](labfiles/starter/02-start-here.md#confirm-the-data-and-access).
+**Planned lab time is 5 hours 55 minutes**, excluding setup and breaks. Follow the lab links in order for the full procedures. Use the checkpoints below before moving on.
 
-## Lab navigation
+## Choose your starting point
+
+- **Starting Day 1** — Read the [Harbor case study (PDF)](labfiles/starter/D365_CRMTECH_Harbor_Case_Study_v1.0.pdf) and complete the [Day 1 checks](labfiles/starter/01-start-here.md). Use the PDF here if the Word link in the checks is unavailable.
+- **Joining on Day 2** — Follow the [Dev setup guide](labfiles/starter/02-start-here.md). Continue with your published Day 1 app or use the unmanaged starter only in an instructor-approved allocation. The starter supplies the app and table. You build the flow and JavaScript in Labs 3 and 4.
+- **Joining on Day 3** — Complete [Prepare Harbor Dev](Instructions/Labs/START.md) before Lab 6. Use the same Dev organisation as Day 2. Open **Harbor D2 API Control**, check the account and note against the Lab 6 screenshot, then close without saving.
+
+## Check your environment
+
+Use your private allocation sheet to confirm the signed-in account, environment and app URL. Have the administrator confirm your entitlement, maker privileges and runtime access. Stop if the account or environment differs from your allocation.
+
+| Environment | What to do |
+|---|---|
+| QA | Inspect the managed sample using the assigned synthetic row. Only the designated importer loads the managed package. |
+| Dev | Work in the same unmanaged **Customer Onboarding Extension** solution throughout. Check the environment in Power Apps and Power Automate before making changes. |
+
+In Dev, search Accounts for **Harbor Demo Account**. Expect exactly one match. Ask the administrator to resolve missing or duplicate data before creating requests.
+
+## Day 1 · Build the intake and follow-up queue (1 h 45 min)
 
 | Lab | What you will verify | Time |
 |---|---|---:|
 | [1 · Inspect the sample and prepare Dev](Instructions/Labs/01-inspect-and-prepare-dev.md) | Trace a sample request through the app and prepare the Dev solution. | 50 min |
 | [2 · Build the onboarding intake](Instructions/Labs/02-build-the-onboarding-intake.md) | Check that the right request enters the follow-up queue and that the notes field appears when needed. | 55 min |
+
+**Before leaving Dev**, reopen both practice requests in the published **Customer Onboarding** app. Check that the broader view shows both and the follow-up queue shows only the flagged request. Verify that **Show Follow-up Notes** is active on **Onboarding Intake**. Restore the original note and leave **Intake received** set to **No** on both rows.
+
+## Day 2 · Automate receipt and test form validation (2 h)
+
+Start with [Confirm the data and access](labfiles/starter/02-start-here.md#confirm-the-data-and-access). Keep the [Day 2 test cases](labfiles/data/day02-test-cases.csv) open alongside the app.
+
+| Lab | What you will verify | Time |
+|---|---|---:|
 | [3 · Record intake receipt](Instructions/Labs/03-record-intake-receipt.md) | Match a receipt flow run to the saved request and compare a create with an edit. | 25 min |
 | [4 · Validate the onboarding form](Instructions/Labs/04-validate-onboarding-form.md) | Test form saves and step through a rejected save with a breakpoint. | 60 min |
 | [5 · Compare form and API outcomes](Instructions/Labs/05-compare-form-and-api-outcomes.md) | Try the same change through the form and API, then verify that the original note is restored. | 35 min |
 
-Complete the labs in order in the same assigned Dev sandbox. Each guide links to the earlier work and resources it requires.
+### What to carry into Day 3
 
-## Course resources
+1. Match the new request ID to its receipt flow run and verify the saved receipt flag. Compare the run history after editing the same request.
+2. Keep the published JavaScript library, On Save handler and flow. Reopen **Harbor D2 Form Control** and confirm that the corrected note persisted.
+3. On **Harbor D2 API Control**, verify **Follow-up required** is **Yes** and the saved note is exactly **Restore this API control note.** Include the final period. Confirm with a fresh read after restoration.
+
+The form handler runs when the coordinator saves in the app. A direct API write skips that handler. Keep your Lab 5 result so you can explain what changes after registration.
+
+## Day 3 · Enforce the rule in Dataverse (2 h 10 min)
+
+### Prepare your workstation and agree on roles
+
+Follow the [Day 3 setup checklist](Instructions/Labs/START.md#check-access-and-tools-before-the-class) before class. Match the app’s runtime URL to your assigned Dev organisation. Run `dotnet --list-sdks` to check for the .NET 8 SDK used for CLI setup. The plug-in targets .NET Framework 4.6.2. Run `pac help` and `pac tool prt` separately to verify the tools.
+
+- **Everyone** needs Windows, Visual Studio 2022 or later with **.NET desktop development**, the **.NET Framework 4.6.2 targeting pack** and the complete extracted package. Lab 6 assumes C:\CRM34. Substitute your extraction folder throughout.
+- **Registration owner** needs approved assembly, step and trace permissions, Power Platform CLI and the Plug-in Registration Tool. Inspect existing registrations together before adding anything. Other participants observe the owner’s changes.
+- **One approved editor** runs Lab 8 in isolated Dev with Create, Read, Write and lookup access. Use Edge developer tools. Keep other editors off the control during testing.
+
+Make private copies of the [checkpoint log](labfiles/starter/day03-evidence.csv), [API results](labfiles/starter/API-results.csv) and [trace matrix](labfiles/starter/trace-matrix.csv) before the timed exercises.
+
+| Lab | What you will verify | Time |
+|---|---|---:|
+| [6 · Build the validation assembly](Instructions/Labs/06-build-the-validation-assembly.md) | Produce a signed Release DLL and predict the result of partial updates. | 45 min |
+| [7 · Register and trace the server rule](Instructions/Labs/07-register-and-trace-the-server-rule.md) | Inspect Create and Update, verify the Before image and trace an allowed creation. | 40 min |
+| [8 · Verify the server rule across write paths](Instructions/Labs/08-verify-the-server-rule-across-write-paths.md) | Compare form and API outcomes, match ten API cases to traces and verify restoration. | 45 min |
+
+### How to predict a partial update
+
+**When Follow-up required is Yes, the proposed note must contain at least one non-whitespace character.** On Update, the plug-in reads submitted fields from **Target** and fills in omitted fields from the **Before** pre-image. An explicit null clears the note. An omitted note keeps its saved value.
+
+| Saved state | Fields sent in the update | Expected result |
+|---|---|---|
+| No, blank note | Flag only, changed to Yes | Reject because the saved note is blank. |
+| Yes, valid note | Note only, set to null or spaces | Reject because the saved flag still applies. |
+| Yes, valid note | Flag only, repeated as Yes | Allow because the saved note remains valid. |
+| Yes, valid note | Note only, replaced with a clear next action | Allow and verify the new text with a fresh read. |
+
+### Run and document the comparison
+
+1. With the owner, verify both steps run synchronously in **PreValidation** on the request table. Check that Update filters on the flag and notes and that the **Before** image includes both columns.
+2. Open **Harbor D3 API Control**. Leave the Day 2 control untouched. Use the [Dev queries](labfiles/starter/Dev-queries.txt) to check the caller, record IDs and metadata as directed in Lab 8.
+3. Predict all ten outcomes. Review and configure a private copy of [Dev.js](labfiles/code/Dev.js). Wait for the owner to confirm tracing is set to **All** and the receipt flow is isolated. Run the snippet **once** and retain the console output.
+4. Match each attempt to its UTC time, row ID or attempted name, trace correlation ID and fresh read. A business rejection should report **D3: Enter follow-up notes before saving.** Record setup or permission errors as blockers. If the script reports **STOP** or execution is uncertain, preserve the output and have the owner inspect rows and traces before any retry.
+5. Verify the valid change and the restored original note separately. Record the isolated receipt update under D3-10. Complete the D3-09 solution and image inspection during the [closing review](Instructions/Labs/START.md#closing-review) after Lab 8. For unresolved checks, record the owner and retest plan.
+
+### Finish safely
+
+The owner restores the original trace level and any paused flow, even after **STOP**, then verifies both settings. Record the two generated IDs. After sign-off, only the authorised owner may delete those disposable rows after matching their IDs, names and owners. Keep the original control, registrations and shared solution. Remove your configured snippet after saving evidence. Keep the signing key private on the assigned VM.
+
+## Course files
 
 - [Schema reference](labfiles/starter/schema.csv)
 - [Account seed](labfiles/data/accounts.csv), [onboarding request inputs](labfiles/data/onboarding-requests.csv), and [form test cases](labfiles/data/day02-test-cases.csv)
 - [Managed QA sample](labfiles/starter/CustomerOnboardingExtension_1_0_0_2_managed.zip) and [unmanaged Dev starter](labfiles/starter/CustomerOnboardingExtension_1_0_0_1.zip)
+- [Day 2 setup PDF](labfiles/starter/D365_CRMTECH_Day02_StarterSetup_v1.0.pdf)
+- [Day 3 project](labfiles/code/Onboarding.Day3/Onboarding.Day3.csproj), [validation source](labfiles/code/Onboarding.Day3/ValidateFollowUp.cs) and [signing key script](labfiles/code/New-StrongNameKey.ps1)
