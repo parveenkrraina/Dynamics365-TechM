@@ -3,15 +3,16 @@
 
 Harbor’s activation date has moved. A coordinator marks the request for follow-up. The next coordinator can now find it in the queue, but what happens if an integration clears the note that explains what to do next?
 
-Across **8 labs over 3 days**, you’ll build and test one Customer Onboarding Extension in Dataverse. Your final test is to show that the server rejects a missing next action while still allowing a valid correction.
+Across **10 labs over 4 days**, you’ll build and test one Customer Onboarding Extension in Dataverse. You will test the rule through the form and API, then decide whether the managed release meets the validation and record access requirements.
 
-**Planned lab time is 5 hours 55 minutes**, excluding setup and breaks. Follow the lab links in order for the full procedures. Use the checkpoints below before moving on.
+**Planned lab time is 7 hours 20 minutes**, excluding setup and breaks. Follow the lab links in order for the full procedures. Use the checkpoints below before moving on.
 
 ## Choose your starting point
 
 - **Starting Day 1** — Read the [Harbor case study (PDF)](labfiles/starter/D365_CRMTECH_Harbor_Case_Study_v1.0.pdf) and complete the [Day 1 checks](labfiles/starter/01-start-here.md). Use the PDF here if the Word link in the checks is unavailable.
 - **Joining on Day 2** — Follow the [Dev setup guide](labfiles/starter/02-start-here.md). Continue with your published Day 1 app or use the unmanaged starter only in an instructor-approved allocation. The starter supplies the app and table. You build the flow and JavaScript in Labs 3 and 4.
 - **Joining on Day 3** — Complete [Prepare Harbor Dev](Instructions/Labs/START.md) before Lab 6. Use the same Dev organisation as Day 2. Open **Harbor D2 API Control**, check the account and note against the Lab 6 screenshot, then close without saving.
+- **Joining on Day 4** — Bring the Lab 8 results and confirm the QA target, release owner and test accounts before [Lab 9](Instructions/Labs/09-prepare-the-managed-release-candidate.md).
 
 ## Check your environment
 
@@ -19,7 +20,7 @@ Use your private allocation sheet to confirm the signed-in account, environment 
 
 | Environment | What to do |
 |---|---|
-| QA | Inspect the managed sample using the assigned synthetic row. Only the designated importer loads the managed package. |
+| QA | Inspect the managed sample on Day 1. Verify the approved release with assigned QA accounts on Day 4. Only the designated importer loads the managed package. |
 | Dev | Work in the same unmanaged **Customer Onboarding Extension** solution throughout. Check the environment in Power Apps and Power Automate before making changes. |
 
 In Dev, search Accounts for **Harbor Demo Account**. Expect exactly one match. Ask the administrator to resolve missing or duplicate data before creating requests.
@@ -91,6 +92,22 @@ Make private copies of the [checkpoint log](labfiles/starter/day03-evidence.csv)
 ### Finish safely
 
 The owner restores the original trace level and any paused flow, even after **STOP**, then verifies both settings. Record the two generated IDs. After sign-off, only the authorised owner may delete those disposable rows after matching their IDs, names and owners. Keep the original control, registrations and shared solution. Remove your configured snippet after saving evidence. Keep the signing key private on the assigned VM.
+
+## Day 4 · Deploy and verify the managed release (1 h 25 min)
+
+Make private copies of the [Day 4 evidence log](labfiles/starter/day04-evidence.csv), [Demo 6 access matrix](labfiles/starter/Demo6.csv) and a fresh [API results sheet](labfiles/starter/API-results.csv).
+
+| Lab | What you will verify | Time |
+|---|---|---:|
+| [9 · Prepare the managed release candidate](Instructions/Labs/09-prepare-the-managed-release-candidate.md) | Compare Dev and QA versions, inspect dependencies and check the managed ZIP and Update image. | 30 min |
+| [10 · Deploy and verify the onboarding extension](Instructions/Labs/10-deploy-and-verify-the-onboarding-extension.md) | Verify the import, test record access and compare form, receipt flow and API results in QA. | 55 min |
+
+### Decide whether to accept the release
+
+1. Confirm Dev and QA are distinct organisations. Use the intact Lab 9 managed ZIP with a version above the installed QA version. Hold the import if the target, version, assembly, steps or **Before** image cannot be verified.
+2. Have the release owner import the package and verify the solution history. Use separate browser profiles for the Coordinator and Reviewer. As Coordinator, save and restore **Harbor QA API Control**, then open **Harbor QA Peer** by direct link and verify access is denied. If read is denied, mark write untested unless separately observed.
+3. With QA approval, configure a private copy of [QA.js](labfiles/code/QA.js) as directed in Lab 10. Match all ten outcomes to QA traces and fresh reads. Stop on a mismatch or partial run. Restore the original notes and trace settings, then verify both controls.
+4. Submit redacted evidence for **D4-01 through D4-09** and choose **Accept**, **Hold** or **Retest**. Hold acceptance if import or required test evidence is missing. Record the exception, owner, corrective action and retest.
 
 ## Course files
 

@@ -1,0 +1,7 @@
+Persona,Row,Expected read,Expected write,Actual read,Actual write,Grant source,Restored,Evidence,Status
+Coordinator,API Control,Yes,Yes,,,,,,Pending
+Coordinator,Peer,No,No,,,,,,Pending
+Reviewer,API Control,Yes,No,,,,,,Pending
+Reviewer,Peer,Yes,No,,,,,,Pending
+Admin comparison,API Control,Yes,Yes,,,,,,Pending
+Admin comparison,Peer,Yes,Yes,,,,,,Pending
