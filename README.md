@@ -1,5 +1,5 @@
 # Dynamics 365 CRM Technical Development
-## Harbor onboarding participant guide
+## Participant guide for Harbor onboarding and the Day 4 capstone
 
 Harbor’s activation date has moved. A coordinator marks the request for follow-up. The next coordinator can now find it in the queue, but what happens if an integration clears the note that explains what to do next?
 
@@ -13,6 +13,7 @@ Across **10 labs over 4 days**, you’ll build and test one Customer Onboarding 
 - **Joining on Day 2** — Follow the [Dev setup guide](labfiles/starter/02-start-here.md). Continue with your published Day 1 app or use the unmanaged starter only in an instructor-approved allocation. The starter supplies the app and table. You build the flow and JavaScript in Labs 3 and 4.
 - **Joining on Day 3** — Complete [Prepare Harbor Dev](Instructions/Labs/START.md) before Lab 6. Use the same Dev organisation as Day 2. Open **Harbor D2 API Control**, check the account and note against the Lab 6 screenshot, then close without saving.
 - **Joining on Day 4** — Bring the Lab 8 results and confirm the QA target, release owner and test accounts before [Lab 9](Instructions/Labs/09-prepare-the-managed-release-candidate.md).
+- **Starting the Day 4 capstone** — Find your team’s [case study](#day-4-capstone-case-studies) and review the business rules before you design your solution.
 
 ## Check your environment
 
@@ -108,6 +109,18 @@ Make private copies of the [Day 4 evidence log](labfiles/starter/day04-evidence.
 2. Have the release owner import the package and verify the solution history. Use separate browser profiles for the Coordinator and Reviewer. As Coordinator, save and restore **Harbor QA API Control**, then open **Harbor QA Peer** by direct link and verify access is denied. If read is denied, mark write untested unless separately observed.
 3. With QA approval, configure a private copy of [QA.js](labfiles/code/QA.js) as directed in Lab 10. Match all ten outcomes to QA traces and fresh reads. Stop on a mismatch or partial run. Restore the original notes and trace settings, then verify both controls.
 4. Submit redacted evidence for **D4-01 through D4-09** and choose **Accept**, **Hold** or **Retest**. Hold acceptance if import or required test evidence is missing. Record the exception, owner, corrective action and retest.
+
+## Day 4 capstone case studies
+
+Each team of eight builds a working proof of concept for a different client. Open your team’s PDF for the full requirements, test cases and deliverables. The capstone is separate from the 7 hours 20 minutes allocated to the ten Harbor labs.
+
+| Team | Case study (PDF) | Key rules to test |
+|---|---|---|
+| 01 | [Sales discount and deal approval](Case%20Studies/Capstone%20SalesDiscount.pdf) | Require a commercial reason above 15% and manager approval above 20%. Reject discounts above 30%. |
+| 02 | [Marketing campaign budget control](Case%20Studies/Capstone%20CampaignBudget.pdf) | Warn at 80% budget utilisation and alert the regional manager at 90% or higher. |
+| 03 | [Partner deal registration](Case%20Studies/Capstone%20PartnerRegistration.pdf) | Require justification above ₹1,000,000. Allow 1–90 days and warn above 60 elapsed calendar days. |
+| 04 | [Customer credit and order control](Case%20Studies/Capstone%20CreditControl.pdf) | Warn above 80% projected utilisation and notify Finance above 90% for accepted credit orders. Allow orders that reach the credit limit exactly. |
+| 05 | [Contract renewal and pricing](Case%20Studies/Capstone%20ContractRenewal.pdf) | Allow a reduction of exactly 20%. Include both the exercise date (29 December 2026) and the date 30 calendar days later in the renewal window. |
 
 ## Course files
 
